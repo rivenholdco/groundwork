@@ -33,6 +33,9 @@ jobs:
 
       - name: Setup Application
         run: composer setup
+        env:
+          # CI has no Postgres server; the test suite itself runs on SQLite in memory.
+          DB_CONNECTION: sqlite
 
       - name: Run CI Checks
         run: composer ci:check
