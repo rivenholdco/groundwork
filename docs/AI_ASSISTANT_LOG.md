@@ -1,0 +1,13 @@
+# How I used AI coding assistants
+
+I built Groundwork solo, with Claude Code (Anthropic) as a coding assistant in VS Code. I made the product decisions and reviewed every change; Claude Code wrote code under my direction, ran the tests and kept this log. Short bullets per phase.
+
+## Before kickoff (planning only, no code)
+- Helped me turn my idea into a written plan (scope, data model, AI safety rules, schedule).
+- Checked my Gemini and Groq API keys and listed the models available on the free tiers, so the model names in `.env.example` are current.
+- At kickoff, compared the four official problem statements with my plan. I chose PS-01; it helped me rewrite the plan around PS-01's must-haves and judge tests.
+
+## Phase 1: setup and first deploy
+- Ran `laravel new` with the Livewire starter kit, Pest and PostgreSQL.
+- Wrote the multi-stage Dockerfile for Render and the proxy setting for HTTPS.
+- Suggested storing embeddings as JSON and computing cosine similarity in PHP (one material is at most ~150 chunks), instead of pgvector, so retrieval works on any database and in tests.
