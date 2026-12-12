@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\RecordGuestActivity;
 use App\Http\Middleware\SetLocale;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -15,7 +16,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         // Render terminates TLS at its proxy; trust it so URLs and secure cookies use https.
         $middleware->trustProxies(at: '*');
-        $middleware->web(append: SetLocale::class);
+        $middleware->web(append: [SetLocale::class, RecordGuestActivity::class]);
         $middleware->redirectUsersTo(fn () => route('materials.index'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {

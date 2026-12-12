@@ -41,6 +41,7 @@ class UserFactory extends Factory
             'email' => null,
             'password' => null,
             'is_guest' => true,
+            'last_active_at' => now(),
         ]);
     }
 
