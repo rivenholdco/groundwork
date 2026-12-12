@@ -4,6 +4,7 @@ use App\Http\Controllers\Auth\DemoSessionController;
 use App\Http\Controllers\Auth\GuestSessionController;
 use App\Livewire\Materials\Create as CreateMaterial;
 use App\Livewire\Materials\Index as MaterialsIndex;
+use App\Livewire\Materials\Practice as PracticeMaterial;
 use App\Livewire\Materials\Show as ShowMaterial;
 use Illuminate\Support\Facades\Route;
 
@@ -18,6 +19,7 @@ Route::middleware('auth')->group(function () {
     Route::livewire('materials', MaterialsIndex::class)->name('materials.index');
     Route::livewire('materials/new', CreateMaterial::class)->name('materials.create');
     Route::livewire('materials/{material}', ShowMaterial::class)->name('materials.show')->whereUuid('material');
+    Route::livewire('materials/{material}/practice/{topic?}', PracticeMaterial::class)->name('materials.practice')->whereUuid(['material', 'topic']);
 });
 
 require __DIR__.'/settings.php';
