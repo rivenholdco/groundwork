@@ -14,6 +14,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         // Render terminates TLS at its proxy; trust it so URLs and secure cookies use https.
         $middleware->trustProxies(at: '*');
+        $middleware->redirectUsersTo(fn () => route('materials.index'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
