@@ -18,3 +18,9 @@ I built Groundwork solo, with Claude Code (Anthropic) as a coding assistant in V
 - Wrote the one-click guest and demo sessions, `MaterialPolicy`, and their tests.
 - Removed starter kit features that need a mail server (email verification, password reset).
 - Pointed out that the AI log stores quotes from the material, so it now gets deleted together with the material.
+
+## Phase 3: adding material
+- Wrote the PDF text extraction (with `smalot/pdfparser`), the text cleaner, the passage splitter (`Chunker`) and their tests.
+- Wrote the add, list, view and delete pages for materials.
+- Its test for "the uploaded file is deleted" caught that Livewire also leaves the original file name on disk; that is now deleted too.
+- Checked extraction against a real 15-page paper.

@@ -125,7 +125,8 @@ users
 
 materials
   id, user_id, title, source_type [pdf|text|image], page_count, char_count,
-  status [extracting|topics|embedding|ready|failed], failure_reason (nullable), created_at
+  status [topics|embedding|ready], created_at
+  (an unreadable file shows its error on the upload form and is never saved)
 
 chunks
   id, material_id, position, page (nullable for pasted text), content (text),
