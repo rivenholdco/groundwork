@@ -99,28 +99,18 @@ They are in [`app/Services/Rules`](app/Services/Rules), each with tests.
 ## Architecture
 
 ```mermaid
+%%{init: {"flowchart": {"rankSpacing": 28, "wrappingWidth": 340}}}%%
 flowchart TD
-    L["Learner: PDF, text or voice"] --> W["Laravel + Livewire"]
-
-    subgraph read ["Reading the material"]
-        W --> X["Extract text, then delete the file"]
-        X --> C["Split into passages, never across pages"]
-    end
-
-    C --> DB[("PostgreSQL")]
-    DB --> P["Versioned prompt + labelled passages"]
-
-    subgraph ai ["AI"]
-        P --> G["Gemini"]
-        G -. "fails" .-> Q["Groq"]
-    end
-
-    G --> V{"Validators: is every quote in the material?"}
+    L["Learner<br>PDF, text or voice"] --> X["Extract text, delete the file,<br>split into passages by page"]
+    X --> DB[("PostgreSQL")]
+    DB --> P["Prompt with<br>labelled passages"]
+    P --> G["Gemini"]
+    P -. "if Gemini fails" .-> Q["Groq"]
+    G --> V{{"Validators: is every quote in the material?"}}
     Q --> V
-    V -- "no: retry once with the errors" --> P
-    V -- "still no" --> F["Fallback without AI"]
-    V -- "yes" --> R["Rules in code: score, mastery, reviews, difficulty"]
-    R --> S["Learner sees the result with quotes and pages"]
+    V -- "yes" --> R["Rules in code<br>score, mastery, reviews, difficulty"]
+    V -- "no, also after one retry" --> F["Fallback<br>without AI"]
+    R --> S["Learner sees the result<br>with quotes and pages"]
     F --> S
 ```
 
