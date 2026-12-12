@@ -26,3 +26,6 @@ Route::middleware('auth')->group(function () {
 });
 
 require __DIR__.'/settings.php';
+
+// Unknown addresses go through the web middleware too, so the 404 page speaks the visitor's language.
+Route::fallback(fn () => abort(404));
