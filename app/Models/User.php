@@ -23,7 +23,6 @@ use Laravel\Fortify\TwoFactorAuthenticatable;
  * @property string|null $password
  * @property Locale $locale
  * @property bool $is_guest
- * @property bool $is_demo
  * @property Carbon|null $last_active_at
  * @property string|null $two_factor_secret
  * @property string|null $two_factor_recovery_codes
@@ -43,7 +42,6 @@ class User extends Authenticatable implements PasskeyUser
     protected $attributes = [
         'locale' => Locale::English->value,
         'is_guest' => false,
-        'is_demo' => false,
     ];
 
     /**
@@ -55,17 +53,16 @@ class User extends Authenticatable implements PasskeyUser
             'password' => 'hashed',
             'locale' => Locale::class,
             'is_guest' => 'boolean',
-            'is_demo' => 'boolean',
             'last_active_at' => 'datetime',
         ];
     }
 
     /**
-     * Guests and the shared demo account have no credentials, so they have no account settings.
+     * Guests have no credentials, so they have no account settings.
      */
     public function hasCredentials(): bool
     {
-        return ! $this->is_guest && ! $this->is_demo;
+        return ! $this->is_guest;
     }
 
     /** @return HasMany<Material, $this> */

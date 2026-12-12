@@ -14,10 +14,8 @@ class SetLocale
 {
     public function handle(Request $request, Closure $next): Response
     {
-        $user = $request->user();
-
         $locale = Locale::tryFrom((string) $request->session()->get('locale'))
-            ?? ($user?->is_demo ? null : $user?->locale)
+            ?? $request->user()->locale
             ?? Locale::from((string) $request->getPreferredLanguage(array_column(Locale::cases(), 'value')));
 
         app()->setLocale($locale->value);

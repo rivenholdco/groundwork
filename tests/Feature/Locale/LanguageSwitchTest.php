@@ -26,15 +26,12 @@ test('a new guest keeps the language of the landing page', function () {
     $this->get(route('materials.index'))->assertSee('Materi saya');
 });
 
-test('the choice is saved for learners, but not for the shared demo account', function () {
+test('the choice is saved with the account', function () {
     $learner = User::factory()->create();
-    $this->actingAs($learner)->post(route('locale.update'), ['locale' => 'id']);
-    expect($learner->refresh()->locale)->toBe(Locale::Indonesian);
 
-    $demo = User::factory()->create()->forceFill(['is_demo' => true]);
-    $demo->save();
-    $this->actingAs($demo)->post(route('locale.update'), ['locale' => 'id']);
-    expect($demo->refresh()->locale)->toBe(Locale::English);
+    $this->actingAs($learner)->post(route('locale.update'), ['locale' => 'id']);
+
+    expect($learner->refresh()->locale)->toBe(Locale::Indonesian);
     $this->get(route('materials.index'))->assertSee('Materi saya');
 });
 
@@ -60,7 +57,7 @@ test('every text in the app has an Indonesian translation', function () {
     $translations = File::json(lang_path('id.json'));
     $used = collect([...File::allFiles(app_path()), ...File::allFiles(resource_path('views'))])
         ->flatMap(function (SplFileInfo $file): array {
-            preg_match_all("/(?:__|trans_choice)\('((?:[^'\\\\]|\\\\.)*)'/", File::get($file->getPathname()), $matches);
+            preg_match_all("/(?:__|trans_choice)\(\s*'((?:[^'\\\\]|\\\\.)*)'/", File::get($file->getPathname()), $matches);
 
             return array_map(stripslashes(...), $matches[1]);
         })

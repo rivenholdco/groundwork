@@ -16,11 +16,8 @@ class MaterialPolicy
         return $material->user_id === $user->id;
     }
 
-    /**
-     * The demo account is shared by all visitors, so nobody may delete its sample material.
-     */
     public function delete(User $user, Material $material): bool
     {
-        return $this->view($user, $material) && ! $user->is_demo;
+        return $this->view($user, $material);
     }
 }

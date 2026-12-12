@@ -2,22 +2,19 @@
 
 namespace App\Http\Controllers\Auth;
 
+use App\Actions\CreateDemoMaterial;
+use App\Actions\StartGuestSession;
 use App\Http\Controllers\Controller;
-use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 
 /**
- * "Open the demo": signs the visitor in to the shared, seeded demo account.
+ * "Open the demo": a guest account that already has the sample document, with some answers.
  */
 class DemoSessionController extends Controller
 {
-    public function store(Request $request): RedirectResponse
+    public function store(Request $request, StartGuestSession $startSession, CreateDemoMaterial $createDemo): RedirectResponse
     {
-        Auth::login(User::query()->where('is_demo', true)->firstOrFail());
-        $request->session()->regenerate();
-
-        return to_route('materials.index');
+        return to_route('materials.show', $createDemo->handle($startSession->handle($request)));
     }
 }
