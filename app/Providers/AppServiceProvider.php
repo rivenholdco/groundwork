@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Models\User;
 use App\Services\Ai\AiClient;
+use App\Services\Ai\Providers\GeminiEmbedder;
 use App\Services\Ai\Providers\GeminiProvider;
 use App\Services\Ai\Providers\GroqProvider;
 use App\Services\Ai\Providers\LlmProvider;
@@ -23,6 +24,11 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->singleton(AiClient::class, fn (): AiClient => new AiClient($this->llmProviders()));
+
+        $this->app->singleton(GeminiEmbedder::class, fn (): GeminiEmbedder => new GeminiEmbedder(
+            (string) config('services.gemini.key'),
+            config()->string('services.gemini.embedding_model'),
+        ));
     }
 
     /**
