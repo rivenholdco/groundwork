@@ -51,3 +51,9 @@ I built Groundwork solo, with Claude Code (Anthropic) as a coding assistant in V
 - Generated the demo content with the app itself and the real AI. The student answers in it, right and wrong, were written by Claude Code for the demo.
 - Wrote the usage limits, the deletion of inactive guests and their tests.
 - Wrote one test that takes a new guest through all five judge tests with the real sample PDF.
+
+## Phase 9: reviews, difficulty and spoken answers
+- Pointed out that my review rule let a learner finish the 1, 3 and 7 day schedule in five minutes. Passing early now keeps the review date.
+- Wrote `ReviewScheduler`, `DifficultyAdjuster`, the "Due today" list, the recorder, the Whisper client and their tests.
+- Tried Whisper on silence: it answered "Thank you." and reported that it was sure. Transcripts under 3 words are therefore treated as "nothing heard".
+- Tested speaking an answer in Chrome with a fake microphone and the real Whisper, plus silence and a blocked microphone.

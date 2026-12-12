@@ -233,6 +233,8 @@ ai_runs
 ### 5.6 Voice answers (bonus)
 - Alpine + `MediaRecorder`, max 90 seconds → Livewire upload → Groq Whisper → transcript in the answer box (editable) → marking.
 - Microphone or Whisper failure → message + keep typing.
+- A transcript of fewer than 3 words counts as "nothing heard": Whisper turns silence into "Thank you.".
+- The recording is deleted right after the transcript, also when something fails.
 
 ### 5.7 Fallbacks (the "plan for when the AI gets it wrong")
 | Step | Fails how | What the learner sees |
@@ -259,7 +261,7 @@ ai_runs
 - `ScoreCalculator`: the formula in 5.3.
 - `MasteryCalculator`: per topic, the weighted average of the last 3 attempts (weights 3, 2, 1, newest first). `null` if there are no attempts.
 - `WeakTopicSelector`: weak = mastery below 60 with 1 or more attempts. Sorted by mastery, then by review due date.
-- `ReviewScheduler` (bonus): after an attempt on a topic, a score below 60 → due in 1 day (step 1); a score of 60 or more → next step (3 days, then 7 days); 80 or more at step 3 → done.
+- `ReviewScheduler` (bonus): after an attempt on a topic, a score below 60 → due in 1 day (step 1); a score of 60 or more → next step (3 days, then 7 days); 80 or more at step 3 → done. A good answer **before** the review is due keeps the date (changed 12 Dec: otherwise three good answers in five minutes would finish the schedule).
 - `DifficultyAdjuster` (bonus): score of 80 or more → +1 (max 3); below 50 → −1 (min 1).
 - `CoverageGate`: the similarity threshold for "not covered".
 
