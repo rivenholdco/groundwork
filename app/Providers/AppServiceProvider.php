@@ -3,6 +3,10 @@
 namespace App\Providers;
 
 use App\Models\User;
+use App\Services\Ai\AiClient;
+use App\Services\Ai\Providers\GeminiProvider;
+use App\Services\Ai\Providers\GroqProvider;
+use App\Services\Ai\Providers\LlmProvider;
 use Carbon\CarbonImmutable;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Model;
@@ -16,6 +20,31 @@ use Illuminate\Validation\Rules\Password;
 
 class AppServiceProvider extends ServiceProvider
 {
+    public function register(): void
+    {
+        $this->app->singleton(AiClient::class, fn (): AiClient => new AiClient($this->llmProviders()));
+    }
+
+    /**
+     * Gemini answers first and Groq is the fallback. A provider without a key is left out.
+     *
+     * @return list<LlmProvider>
+     */
+    private function llmProviders(): array
+    {
+        $providers = [];
+
+        if (filled($key = config('services.gemini.key'))) {
+            $providers[] = new GeminiProvider($key, config()->string('services.gemini.model'));
+        }
+
+        if (filled($key = config('services.groq.key'))) {
+            $providers[] = new GroqProvider($key, config()->string('services.groq.model'));
+        }
+
+        return $providers;
+    }
+
     /**
      * Bootstrap any application services.
      */
