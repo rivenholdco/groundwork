@@ -62,3 +62,8 @@ I built Groundwork solo, with Claude Code (Anthropic) as a coding assistant in V
 - Took screenshots of every page in light and dark, on desktop and phone sizes, and listed what still looked like the starter kit.
 - Drew the logo and icons, put a real marked answer from the demo on the landing page, and gave every quote from the material the same highlighter look.
 - Wrote the error pages in both languages and removed two unused starter kit layouts.
+
+## Explain it another way
+- The idea came from my own study routine, where I often need a second explanation. Claude Code suggested limiting it to the learner's material.
+- Wrote the prompt, the validator, the component and the tests.
+- Compared real explanations in three rounds. Asked only for "another way", the AI said the same thing again, so code now picks a different approach each time.

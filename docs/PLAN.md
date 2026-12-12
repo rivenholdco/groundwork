@@ -246,6 +246,11 @@ ai_runs
 | Embeddings | Down | Keyword search |
 | Voice | Microphone or Whisper fails | Message, type instead |
 
+### 5.8 Explain it another way (added 12 Dec, from my own study routine: I often need a second explanation)
+- On every key point that is partial or missing. Uses only the topic's passages and needs a verified quote, like everything else.
+- Code picks the approach, in turn: a chain of events, a comparison with the learner's answer, short questions and answers. Asked only for "another way", the AI repeated itself.
+- AI down → message; the original line stays on screen.
+
 ### What the AI never does (README list)
 - Calculates a score, mastery, a weak-topic status or a review date
 - Marks you wrong without quoting your material
