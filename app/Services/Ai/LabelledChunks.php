@@ -24,6 +24,14 @@ readonly class LabelledChunks
         $this->chunks = $chunks->keyBy(fn (Chunk $chunk): string => "C{$chunk->position}");
     }
 
+    /**
+     * @return Collection<string, Chunk>
+     */
+    public function all(): Collection
+    {
+        return $this->chunks;
+    }
+
     public function find(string $label): ?Chunk
     {
         return $this->chunks->get($label);
