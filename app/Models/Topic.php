@@ -1,0 +1,68 @@
+<?php
+
+namespace App\Models;
+
+use App\Enums\TopicSource;
+use Database\Factories\TopicFactory;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Concerns\HasUuids;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasManyThrough;
+use Illuminate\Support\Carbon;
+
+/**
+ * @property string $id
+ * @property string $material_id
+ * @property int $position
+ * @property string $title
+ * @property string $summary
+ * @property TopicSource $source
+ * @property int $difficulty
+ * @property int $review_step
+ * @property Carbon|null $next_review_at
+ */
+#[Fillable(['position', 'title', 'summary', 'source', 'difficulty', 'review_step', 'next_review_at'])]
+class Topic extends Model
+{
+    /** @use HasFactory<TopicFactory> */
+    use HasFactory, HasUuids;
+
+    /**
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'source' => TopicSource::class,
+            'next_review_at' => 'datetime',
+        ];
+    }
+
+    /** @return BelongsTo<Material, $this> */
+    public function material(): BelongsTo
+    {
+        return $this->belongsTo(Material::class);
+    }
+
+    /** @return BelongsToMany<Chunk, $this> */
+    public function chunks(): BelongsToMany
+    {
+        return $this->belongsToMany(Chunk::class)->orderBy('position');
+    }
+
+    /** @return HasMany<Question, $this> */
+    public function questions(): HasMany
+    {
+        return $this->hasMany(Question::class);
+    }
+
+    /** @return HasManyThrough<Attempt, Question, $this> */
+    public function attempts(): HasManyThrough
+    {
+        return $this->hasManyThrough(Attempt::class, Question::class);
+    }
+}
