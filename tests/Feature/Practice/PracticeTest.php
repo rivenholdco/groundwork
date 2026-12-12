@@ -162,7 +162,7 @@ test('an unanswered question is reused, and an answer is only marked once', func
 });
 
 test('question types take turns, and earlier questions and the language reach the prompt', function () {
-    $this->material->user->update(['locale' => Locale::Indonesian]);
+    app()->setLocale('id');
     $earlier = Question::factory()->for($this->topic)->create(['type' => QuestionType::Why, 'prompt' => 'An earlier question?']);
     Attempt::factory()->for($earlier)->create();
     FakeAi::answers(gemini: [aiQuestion()]);
