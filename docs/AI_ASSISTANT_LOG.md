@@ -57,3 +57,8 @@ I built Groundwork solo, with Claude Code (Anthropic) as a coding assistant in V
 - Wrote `ReviewScheduler`, `DifficultyAdjuster`, the "Due today" list, the recorder, the Whisper client and their tests.
 - Tried Whisper on silence: it answered "Thank you." and reported that it was sure. Transcripts under 3 words are therefore treated as "nothing heard".
 - Tested speaking an answer in Chrome with a fake microphone and the real Whisper, plus silence and a blocked microphone.
+
+## Polish
+- Took screenshots of every page in light and dark, on desktop and phone sizes, and listed what still looked like the starter kit.
+- Drew the logo and icons, put a real marked answer from the demo on the landing page, and gave every quote from the material the same highlighter look.
+- Wrote the error pages in both languages and removed two unused starter kit layouts.
