@@ -67,3 +67,7 @@ I built Groundwork solo, with Claude Code (Anthropic) as a coding assistant in V
 - The idea came from my own study routine, where I often need a second explanation. Claude Code suggested limiting it to the learner's material.
 - Wrote the prompt, the validator, the component and the tests.
 - Compared real explanations in three rounds. Asked only for "another way", the AI said the same thing again, so code now picks a different approach each time.
+
+## README
+- Wrote the README from the code and the plan, and checked its links and licences.
+- Followed its setup steps in a fresh clone, with and without AI keys. That showed `.env.example` needed a database server, so it now uses SQLite.
