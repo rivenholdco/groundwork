@@ -11,6 +11,11 @@
         </div>
     </div>
 
+    <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+        <x-next-review :$topic />
+        <flux:text size="sm">{{ __('Next question: level :level of 3', ['level' => $topic->difficulty]) }}</flux:text>
+    </div>
+
     @if ($attempt->feedback)
         <p class="leading-relaxed">{{ $attempt->feedback }}</p>
     @endif

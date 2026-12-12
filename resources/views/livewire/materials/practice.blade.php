@@ -30,7 +30,10 @@
             </div>
         @elseif ($question)
             <div class="rounded-xl border border-zinc-200 p-6 dark:border-zinc-700">
-                <flux:badge size="sm">{{ $question->type->label() }}</flux:badge>
+                <div class="flex flex-wrap gap-2">
+                    <flux:badge size="sm">{{ $question->type->label() }}</flux:badge>
+                    <flux:badge size="sm">{{ __('Level :level of 3', ['level' => $question->difficulty]) }}</flux:badge>
+                </div>
                 <p class="mt-3 break-words text-lg font-medium leading-relaxed">{{ $question->prompt }}</p>
 
                 @if ($question->flawed_statement)

@@ -32,6 +32,21 @@
             </div>
         @endif
 
+        @if ($dueTopics->isNotEmpty())
+            <div class="mt-4 rounded-xl border border-zinc-200 p-6 dark:border-zinc-700">
+                <flux:heading size="lg" level="2">{{ __('Due today') }}</flux:heading>
+                <flux:text class="mt-1">{{ __('You practised these before. Answer one question on each to keep them in your memory.') }}</flux:text>
+                <ul class="mt-4 space-y-3">
+                    @foreach ($dueTopics as $topic)
+                        <li wire:key="due-{{ $topic->id }}" class="flex items-center justify-between gap-4">
+                            <span class="min-w-0 break-words">{{ $topic->title }}</span>
+                            <flux:button size="sm" class="shrink-0" :href="route('materials.practice', [$material, $topic])" :aria-label="__('Review :topic', ['topic' => $topic->title])" wire:navigate>{{ __('Review') }}</flux:button>
+                        </li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+
         <div class="mt-8">
             <livewire:materials.ask :$material />
         </div>
@@ -49,6 +64,7 @@
                     <flux:text class="mt-1">{{ $topic->summary }}</flux:text>
                     <flux:text size="sm" class="mt-3 font-medium">{{ $topic->reference() }}</flux:text>
                     <x-mastery class="mt-auto pt-4" :score="$topic->mastery()" :weak="$topic->isWeak()" />
+                    <x-next-review class="mt-2" :$topic />
                     <flux:button size="sm" class="mt-4" :href="route('materials.practice', [$material, $topic])" wire:navigate>{{ __('Practise') }}</flux:button>
                 </li>
             @endforeach

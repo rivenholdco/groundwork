@@ -7,6 +7,7 @@ use App\Enums\Locale;
 use App\Enums\MaterialStatus;
 use App\Enums\TopicSource;
 use App\Models\Material;
+use App\Models\Topic;
 use App\Services\Rules\WeakTopicSelector;
 use Illuminate\Contracts\View\View;
 use Livewire\Attributes\Locked;
@@ -49,6 +50,7 @@ class Show extends Component
             'isReady' => $this->material->status === MaterialStatus::Ready,
             'topics' => $topics,
             'weakTopics' => $selector->weakest($topics),
+            'dueTopics' => $topics->filter(fn (Topic $topic): bool => $topic->isDueForReview())->sortBy('next_review_at'),
             'groupedByPage' => $topics->contains('source', TopicSource::PagesFallback),
             'chunks' => $this->material->chunks()->get(['id', 'material_id', 'position', 'page', 'content']),
         ])->title($this->material->title);
