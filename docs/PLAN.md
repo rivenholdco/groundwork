@@ -74,11 +74,8 @@ Rules to remember:
 12. **Adaptive difficulty** (bonus): per topic level 1–3, up after a score of 80 or more, down after a score below 50.
 13. **Spoken answers** (bonus): record → Groq Whisper → the text box → marking.
 
-### Nice to have (Sunday, only if ahead)
-14. **"Explain it visually"** per topic: the AI returns a concept map (nodes and links, each node with a quote and chunk ref, validated by QuoteValidator) and the browser draws it with Mermaid. Offered to every learner as words + picture (dual coding), **not** as a "visual learner type" (learning-style matching isn't supported by research).
-15. **Photos and scanned pages** (bonus): image upload, or a PDF page without a text layer → Gemini vision reads the text.
-16. Web page URL as a source.
-17. Hindi as a third output language (Indian judges).
+### Cut on 12 Dec to protect the must-haves
+"Explain it visually" concept maps, photos and scanned pages, web page URLs, Hindi. Listed as next steps in the README.
 
 ### Next steps (README only)
 - Flashcard export
@@ -86,7 +83,7 @@ Rules to remember:
 - Mobile app
 
 ### Cut order if behind
-Nice-to-haves first, then: voice → adaptive difficulty → spaced repetition → embeddings (keep keyword search for retrieval).
+The nice-to-haves are already cut. Next: voice → adaptive difficulty → spaced repetition → embeddings (keep keyword search for retrieval).
 
 **Never cut:** M1–M6, the validators, delete material, the sample document, live deploy.
 
@@ -180,7 +177,7 @@ ai_runs
 **Global rule:** the AI writes text and labels. Code checks every output, computes every number and decides what's shown.
 
 **Shared validators** (`app/Services/Ai/Validators/`):
-- `QuoteValidator`: a quote must appear in the cited chunk. Compare case-insensitively with whitespace and hyphenation normalised; allow a fuzzy match of 85% or more for PDF artefacts. Failing items are dropped.
+- `QuoteValidator`: every letter and digit of a quote must appear, in order, in one of the allowed chunks (the cited one first). Case, spaces, punctuation and line-break hyphens are ignored, because PDFs mangle them. At least 12 characters. The app stores and shows **the material's own text**, never the AI's copy. Failing items are dropped. (Stricter than the first plan's 85% fuzzy match, which would let a changed number or word through.)
 - `ChunkRefValidator`: every `C` label exists and belongs to the allowed set (the topic's chunks, or the retrieved chunks).
 - `SchemaValidator`: types, enums, list sizes, string lengths.
 - Invalid JSON or a failed hard rule → **retry once** with the errors → fallback (5.7).
@@ -264,7 +261,6 @@ ai_runs
 - `ReviewScheduler` (bonus): after an attempt on a topic, a score below 60 → due in 1 day (step 1); a score of 60 or more → next step (3 days, then 7 days); 80 or more at step 3 → done.
 - `DifficultyAdjuster` (bonus): score of 80 or more → +1 (max 3); below 50 → −1 (min 1).
 - `CoverageGate`: the similarity threshold for "not covered".
-- `TextNormalizer`: shared by QuoteValidator (lowercase, collapse whitespace, join hyphenated line breaks, unify quotes and dashes).
 
 **Judge test 5** (two wrong answers on the same topic → weak-topics view changes): two answers scoring about 0–25 → mastery below 60 → the topic shows as weak at once. Covered by a feature test.
 
@@ -341,7 +337,7 @@ Rules in code: score, mastery, weak topics, review schedule, difficulty, "not co
 | 07:30–09:30 | **P3** Upload PDF and paste text → `PdfTextExtractor` → `Chunker` (tests) → materials list → processing stepper → delete | A PDF becomes chunks with page numbers; delete removes everything |
 | 09:30–12:30 | **P4** `AiClient` (Gemini + Groq + cache + `ai_runs`) → `PromptLoader` → `find_topics` + validators + page fallback → topic list | A real PDF shows sensible topics |
 | 12:30–13:15 | Lunch | |
-| 13:15–17:00 | **P5** `generate_question` + `mark_answer` + QuoteValidator, KeyPointMarksValidator + `ScoreCalculator` → practice screen + result card with quotes and pages + self-check fallback | Answer well → high score; answer badly → missing points with quotes |
+| 13:15–17:00 | **P5** `generate_question` + `mark_answer` + QuoteValidator, QuestionValidator, MarksValidator + `ScoreCalculator` → practice screen + result card with quotes and pages + self-check fallback | Answer well → high score; answer badly → missing points with quotes |
 | 17:00–18:45 | **P6** `MasteryCalculator`, `WeakTopicSelector` → weak-topics view + "Practise my weak topics" | Judge test 5 passes |
 | 18:45–19:30 | Dinner | |
 | 19:30–20:15 | **Deploy and live test** (judge tests 1, 2, 5 on the live URL and on a phone) | Live works end to end |
@@ -353,7 +349,7 @@ Rules in code: score, mastery, weak topics, review schedule, difficulty, "not co
 |---|---|---|
 | 07:00–08:30 | **P8** Sample document + demo seeder, daily caps, guest cleanup command, rate limits | A fresh guest can run all 5 judge tests |
 | 08:30–10:30 | **P9** Bonuses: `ReviewScheduler` + "Due today", `DifficultyAdjuster`, **voice answers** | Bonuses work |
-| 10:30–12:30 | Polish: loading, error and empty states, mobile, landing. **Only if ahead:** "Explain it visually", then photos/scans | Nothing looks broken |
+| 10:30–12:30 | Polish: loading, error and empty states, mobile, landing. App logo instead of the starter kit's | Nothing looks broken |
 | **12:30** | **FEATURE FREEZE** | |
 | 12:30–14:00 | README, architecture diagram, AI-assistant log, UptimeRobot | README complete |
 | 14:00–16:30 | Demo video (2–3 takes), upload as unlisted | Video link works when signed out |

@@ -29,3 +29,11 @@ I built Groundwork solo, with Claude Code (Anthropic) as a coding assistant in V
 - Timed the free Gemini models on a small request. The newest Flash models took 25–38 seconds or were overloaded, so we use `gemini-3.5-flash-lite` with Groq as the fallback.
 - Wrote `AiClient` (provider fallback, one retry with the validator's errors, reuse of valid answers, `ai_runs` log), `PromptLoader`, the `find_topics` prompt, its validator and the page-based fallback, with tests.
 - Ran it on a real 15-page paper with both providers. The first prompt version missed the last sections, so we changed it to ask for full coverage.
+
+## Phases 5 and 6: questions, marking and weak topics
+- Suggested a stricter quote check than my plan's 85% fuzzy match: the letters and digits must match exactly, and the app shows the material's own text instead of the AI's copy.
+- Wrote the question and marking prompts, their validators, the score, mastery and weak-topic rules, the practice screen, the self-marking fallback and their tests.
+- Ran real questions and answers on a 15-page paper in English and Indonesian: full, partial, vague and contradicting answers, and one that told the AI to mark everything as covered (scored 0).
+- That run showed three problems, now fixed: an unrelated key point added as padding, key point labels returned in the wrong form, and quotes losing a minus or percent sign.
+- Walked through the whole flow in headless Chrome, on desktop and phone sizes.
+- Known limit it pointed out: code proves that a quote is in the material, not that it supports the key point. Learners can open each quote in context to judge for themselves.
