@@ -6,16 +6,15 @@ use App\Actions\GenerateQuestion;
 use App\Actions\MarkAnswer;
 use App\Enums\InputType;
 use App\Enums\KeyPointStatus;
+use App\Enums\Locale;
 use App\Exceptions\AiUnavailable;
 use App\Models\Attempt;
-use App\Models\Chunk;
 use App\Models\Material;
 use App\Models\Question;
 use App\Models\Topic;
 use App\Services\Rules\WeakTopicSelector;
 use Closure;
 use Illuminate\Contracts\View\View;
-use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
 use Livewire\Attributes\Locked;
@@ -82,7 +81,7 @@ class Practice extends Component
         $this->currentTopicId = $topic->id;
 
         try {
-            $this->question = $generateQuestion->handle($topic, Auth::user()->locale);
+            $this->question = $generateQuestion->handle($topic, Locale::current());
         } catch (AiUnavailable) {
             $this->questionFailed = true;
         }
@@ -99,7 +98,7 @@ class Practice extends Component
         $this->validate(['answer' => ['required', 'string', 'max:3000', $this->hasEnoughWords()]]);
 
         try {
-            $this->attempt = $markAnswer->withAi($this->question, Auth::user(), $this->answer, InputType::Text, Auth::user()->locale);
+            $this->attempt = $markAnswer->withAi($this->question, Auth::user(), $this->answer, InputType::Text, Locale::current());
         } catch (AiUnavailable) {
             $this->selfMarking = true;
         }
@@ -149,27 +148,17 @@ class Practice extends Component
         };
     }
 
-    /**
-     * The passages behind the quotes on screen, so each quote can be read in context.
-     *
-     * @return Collection<string, Chunk>
-     */
-    private function passages(): Collection
-    {
-        $quotes = [...($this->question->key_points ?? []), ...($this->attempt->misconceptions ?? [])];
-
-        return $this->material->chunks()->findMany(array_column($quotes, 'chunk_id'))->keyBy('id');
-    }
-
     public function render(): View
     {
-        $showsAnswer = $this->attempt !== null || $this->selfMarking;
+        $quotes = $this->attempt !== null || $this->selfMarking
+            ? [...($this->question->key_points ?? []), ...($this->attempt->misconceptions ?? [])]
+            : [];
 
         return view('livewire.materials.practice', [
             'topic' => $this->currentTopicId === null
                 ? null
                 : $this->material->topics()->with('attempts')->find($this->currentTopicId),
-            'passages' => $showsAnswer ? $this->passages() : new Collection,
+            'passages' => $this->material->passagesBehind($quotes),
         ])->title(__('Practise'));
     }
 }

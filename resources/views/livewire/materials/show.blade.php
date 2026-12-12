@@ -51,6 +51,12 @@
         </ol>
     @endunless
 
+    @if ($isReady)
+        <div class="mt-10">
+            <livewire:materials.ask :$material />
+        </div>
+    @endif
+
     <details class="mt-10 rounded-xl border border-zinc-200 dark:border-zinc-700">
         <summary class="cursor-pointer p-4 font-medium">
             {{ trans_choice('What your tutor can read: :count passage|What your tutor can read: :count passages', $chunks->count()) }}

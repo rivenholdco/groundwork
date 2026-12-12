@@ -3,12 +3,12 @@
 namespace App\Livewire\Materials;
 
 use App\Actions\FindTopics;
+use App\Enums\Locale;
 use App\Enums\MaterialStatus;
 use App\Enums\TopicSource;
 use App\Models\Material;
 use App\Services\Rules\WeakTopicSelector;
 use Illuminate\Contracts\View\View;
-use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Locked;
 use Livewire\Component;
 
@@ -29,7 +29,7 @@ class Show extends Component
     {
         $this->authorize('view', $this->material);
 
-        $findTopics->handle($this->material, Auth::user()->locale);
+        $findTopics->handle($this->material, Locale::current());
     }
 
     public function delete(): void

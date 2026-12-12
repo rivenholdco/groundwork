@@ -6,10 +6,8 @@ use App\Models\Material;
 use Flux\Flux;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Auth;
-use Livewire\Attributes\Title;
 use Livewire\Component;
 
-#[Title('My materials')]
 class Index extends Component
 {
     public function delete(Material $material): void
@@ -25,6 +23,6 @@ class Index extends Component
     {
         return view('livewire.materials.index', [
             'materials' => Auth::user()->materials()->latest()->get(),
-        ]);
+        ])->title(__('My materials'));
     }
 }

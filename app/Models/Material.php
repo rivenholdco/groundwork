@@ -6,6 +6,7 @@ use App\Enums\MaterialStatus;
 use App\Enums\SourceType;
 use Database\Factories\MaterialFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -40,6 +41,19 @@ class Material extends Model
             'source_type' => SourceType::class,
             'status' => MaterialStatus::class,
         ];
+    }
+
+    /**
+     * The passages some quotes come from, so each quote can be read in context.
+     *
+     * @param  list<array{chunk_id: string, ...}>  $quotes
+     * @return Collection<string, Chunk>
+     */
+    public function passagesBehind(array $quotes): Collection
+    {
+        return $this->chunks()
+            ->findMany(array_column($quotes, 'chunk_id'), ['id', 'material_id', 'position', 'page', 'content'])
+            ->keyBy('id');
     }
 
     /** @return BelongsTo<User, $this> */

@@ -11,12 +11,10 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
-use Livewire\Attributes\Title;
 use Livewire\Component;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 use Livewire\WithFileUploads;
 
-#[Title('Add material')]
 class Create extends Component
 {
     use WithFileUploads;
@@ -83,6 +81,6 @@ class Create extends Component
 
     public function render(): View
     {
-        return view('livewire.materials.create');
+        return view('livewire.materials.create')->title(__('Add material'));
     }
 }
