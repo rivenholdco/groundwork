@@ -20,7 +20,7 @@ trait SendsJsonRequests
     private function post(string $url, array $headers, array $body): array
     {
         try {
-            $response = Http::withHeaders($headers)->connectTimeout(5)->timeout(20)->post($url, $body);
+            $response = Http::withHeaders($headers)->connectTimeout(5)->timeout(10)->post($url, $body);
         } catch (ConnectionException) {
             throw new ProviderFailed("{$this->name()} did not respond in time.");
         }
