@@ -17,6 +17,21 @@
     @unless ($isReady)
         <x-processing-steps class="mt-8" wire:init="findTopics" :passages="$chunks->count()" />
     @else
+        @if ($weakTopics->isNotEmpty())
+            <div class="mt-8 rounded-xl border border-amber-500 p-6">
+                <flux:heading size="lg" level="2">{{ __('Your weak topics') }}</flux:heading>
+                <ol class="mt-4 space-y-3">
+                    @foreach ($weakTopics as $topic)
+                        <li wire:key="weak-{{ $topic->id }}" class="flex items-baseline justify-between gap-4">
+                            <span class="min-w-0 break-words">{{ $topic->title }}</span>
+                            <span class="shrink-0 font-medium tabular-nums">{{ $topic->mastery() }}%</span>
+                        </li>
+                    @endforeach
+                </ol>
+                <flux:button class="mt-5" variant="primary" :href="route('materials.practice', $material)" wire:navigate>{{ __('Practise my weak topics') }}</flux:button>
+            </div>
+        @endif
+
         <flux:heading size="lg" level="2" class="mt-10">{{ __('Topics') }}</flux:heading>
 
         @if ($groupedByPage)
@@ -25,10 +40,12 @@
 
         <ol class="mt-4 grid gap-3 sm:grid-cols-2">
             @foreach ($topics as $topic)
-                <li wire:key="{{ $topic->id }}" class="rounded-xl border border-zinc-200 p-4 dark:border-zinc-700">
+                <li wire:key="{{ $topic->id }}" class="flex flex-col rounded-xl border border-zinc-200 p-4 dark:border-zinc-700">
                     <h3 class="font-medium">{{ $topic->title }}</h3>
                     <flux:text class="mt-1">{{ $topic->summary }}</flux:text>
                     <flux:text size="sm" class="mt-3 font-medium">{{ $topic->reference() }}</flux:text>
+                    <x-mastery class="mt-auto pt-4" :score="$topic->mastery()" :weak="$topic->isWeak()" />
+                    <flux:button size="sm" class="mt-4" :href="route('materials.practice', [$material, $topic])" wire:navigate>{{ __('Practise') }}</flux:button>
                 </li>
             @endforeach
         </ol>

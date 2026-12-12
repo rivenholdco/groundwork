@@ -6,6 +6,7 @@ use App\Actions\FindTopics;
 use App\Enums\MaterialStatus;
 use App\Enums\TopicSource;
 use App\Models\Material;
+use App\Services\Rules\WeakTopicSelector;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Locked;
@@ -40,13 +41,14 @@ class Show extends Component
         $this->redirectRoute('materials.index', navigate: true);
     }
 
-    public function render(): View
+    public function render(WeakTopicSelector $selector): View
     {
-        $topics = $this->material->topics()->with('chunks:id,position,page')->get();
+        $topics = $this->material->topics()->with(['chunks:id,position,page', 'attempts'])->get();
 
         return view('livewire.materials.show', [
             'isReady' => $this->material->status === MaterialStatus::Ready,
             'topics' => $topics,
+            'weakTopics' => $selector->weakest($topics),
             'groupedByPage' => $topics->contains('source', TopicSource::PagesFallback),
             'chunks' => $this->material->chunks()->get(['id', 'material_id', 'position', 'page', 'content']),
         ])->title($this->material->title);
