@@ -57,7 +57,7 @@
             </ol>
 
             <p class="mt-12 text-sm text-zinc-500 dark:text-zinc-400">
-                {{ __('We never store your file. Delete anything, any time.') }}
+                {{ __('We never store your file. Delete anything, any time. Guest accounts are deleted after :days days without a visit.', ['days' => config('groundwork.guest_retention_days')]) }}
                 <a href="https://github.com/rivenholdco/groundwork" class="underline">{{ __('Source code on GitHub') }}</a>
             </p>
         </main>

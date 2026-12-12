@@ -18,6 +18,10 @@
                     'pages' => config('groundwork.max_pages'),
                     'size' => config('groundwork.max_upload_kb') / 1024,
                 ])" />
+            <flux:text size="sm" class="mt-2">
+                {{ __('No PDF at hand?') }}
+                <flux:link :href="asset('samples/plate-tectonics.pdf')" download>{{ __('Download our sample') }}</flux:link>
+            </flux:text>
             <flux:text size="sm" class="mt-2" x-show="uploading" x-cloak role="status">{{ __('Uploading…') }}</flux:text>
         </div>
 

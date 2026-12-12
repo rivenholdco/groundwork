@@ -32,6 +32,10 @@
             </div>
         @endif
 
+        <div class="mt-8">
+            <livewire:materials.ask :$material />
+        </div>
+
         <flux:heading size="lg" level="2" class="mt-10">{{ __('Topics') }}</flux:heading>
 
         @if ($groupedByPage)
@@ -50,12 +54,6 @@
             @endforeach
         </ol>
     @endunless
-
-    @if ($isReady)
-        <div class="mt-10">
-            <livewire:materials.ask :$material />
-        </div>
-    @endif
 
     <details class="mt-10 rounded-xl border border-zinc-200 dark:border-zinc-700">
         <summary class="cursor-pointer p-4 font-medium">
