@@ -8,11 +8,13 @@ use App\Enums\InputType;
 use App\Enums\KeyPointStatus;
 use App\Enums\Locale;
 use App\Exceptions\AiUnavailable;
+use App\Exceptions\UsageLimitReached;
 use App\Models\Attempt;
 use App\Models\Material;
 use App\Models\Question;
 use App\Models\Topic;
 use App\Services\Rules\WeakTopicSelector;
+use App\Services\UsageLimiter;
 use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Auth;
@@ -50,6 +52,9 @@ class Practice extends Component
     public bool $questionFailed = false;
 
     #[Locked]
+    public ?string $limitMessage = null;
+
+    #[Locked]
     public bool $selfMarking = false;
 
     public string $answer = '';
@@ -64,10 +69,10 @@ class Practice extends Component
         $this->chosenTopicId = $topic === null ? null : $material->topics()->findOrFail($topic)->id;
     }
 
-    public function nextQuestion(WeakTopicSelector $selector, GenerateQuestion $generateQuestion): void
+    public function nextQuestion(WeakTopicSelector $selector, GenerateQuestion $generateQuestion, UsageLimiter $limiter): void
     {
         $this->authorize('view', $this->material);
-        $this->reset('question', 'attempt', 'noWeakTopics', 'questionFailed', 'selfMarking', 'answer', 'selfMarks');
+        $this->reset('question', 'attempt', 'noWeakTopics', 'questionFailed', 'limitMessage', 'selfMarking', 'answer', 'selfMarks');
         $this->resetValidation();
 
         $topic = $this->nextTopic($selector);
@@ -81,13 +86,16 @@ class Practice extends Component
         $this->currentTopicId = $topic->id;
 
         try {
+            $limiter->aiAction(Auth::user());
             $this->question = $generateQuestion->handle($topic, Locale::current());
+        } catch (UsageLimitReached $e) {
+            $this->limitMessage = $e->getMessage();
         } catch (AiUnavailable) {
             $this->questionFailed = true;
         }
     }
 
-    public function mark(MarkAnswer $markAnswer): void
+    public function mark(MarkAnswer $markAnswer, UsageLimiter $limiter): void
     {
         $this->authorize('view', $this->material);
 
@@ -98,7 +106,10 @@ class Practice extends Component
         $this->validate(['answer' => ['required', 'string', 'max:3000', $this->hasEnoughWords()]]);
 
         try {
+            $limiter->aiAction(Auth::user());
             $this->attempt = $markAnswer->withAi($this->question, Auth::user(), $this->answer, InputType::Text, Locale::current());
+        } catch (UsageLimitReached $e) {
+            $this->addError('answer', $e->getMessage());
         } catch (AiUnavailable) {
             $this->selfMarking = true;
         }

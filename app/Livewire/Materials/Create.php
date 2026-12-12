@@ -5,6 +5,7 @@ namespace App\Livewire\Materials;
 use App\Actions\IngestMaterial;
 use App\Enums\SourceType;
 use App\Exceptions\UnreadableMaterial;
+use App\Exceptions\UsageLimitReached;
 use App\Models\Material;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Auth;
@@ -35,7 +36,7 @@ class Create extends Component
             $material = $this->source === SourceType::Pdf
                 ? $this->ingestPdf($ingest)
                 : $ingest->fromText(Auth::user(), $this->title ?: __('My notes'), $this->text);
-        } catch (UnreadableMaterial $e) {
+        } catch (UnreadableMaterial|UsageLimitReached $e) {
             $this->addError($this->source->value, $e->getMessage());
 
             return;
@@ -48,6 +49,7 @@ class Create extends Component
      * The uploaded file is always deleted, whether or not it could be read: only its text is kept.
      *
      * @throws UnreadableMaterial
+     * @throws UsageLimitReached
      */
     private function ingestPdf(IngestMaterial $ingest): Material
     {

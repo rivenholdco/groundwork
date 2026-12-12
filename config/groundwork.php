@@ -11,4 +11,16 @@ return [
     'min_characters' => 200,
     'max_characters' => 200_000,
 
+    /*
+    | Limits per learner, so that nobody uses up the free AI quota everyone shares.
+    */
+    'ai_actions_per_minute' => 15,
+    'ai_actions_per_day' => 150,
+    'uploads_per_day' => 10,
+
+    /*
+    | Guests who stay away this long are deleted, with everything they added.
+    */
+    'guest_retention_days' => 7,
+
 ];

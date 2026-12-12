@@ -1,4 +1,4 @@
-@php($isFirstLoad = ! $question && ! $noWeakTopics && ! $questionFailed)
+@php($isFirstLoad = ! $question && ! $noWeakTopics && ! $questionFailed && ! $limitMessage)
 
 <section class="mx-auto w-full max-w-2xl" @if ($isFirstLoad) wire:init="nextQuestion" @endif>
     <flux:link :href="route('materials.show', $material)" variant="subtle" class="text-sm" wire:navigate>← {{ $material->title }}</flux:link>
@@ -13,6 +13,11 @@
                 <p class="font-medium">{{ __('You have no weak topics right now.') }}</p>
                 <flux:text class="mt-1">{{ __('A topic lands here when your recent answers on it score below 60.') }}</flux:text>
                 <flux:button class="mt-4" variant="primary" :href="route('materials.show', $material)" wire:navigate>{{ __('Choose a topic') }}</flux:button>
+            </div>
+        @elseif ($limitMessage)
+            <div class="rounded-xl border border-zinc-200 p-6 dark:border-zinc-700" role="alert">
+                <p class="font-medium">{{ $limitMessage }}</p>
+                <flux:button class="mt-4" variant="primary" wire:click="nextQuestion">{{ __('Try again') }}</flux:button>
             </div>
         @elseif ($questionFailed)
             <div class="rounded-xl border border-zinc-200 p-6 dark:border-zinc-700" role="alert">

@@ -5,12 +5,14 @@ namespace App\Actions;
 use App\Enums\MaterialStatus;
 use App\Enums\SourceType;
 use App\Exceptions\UnreadableMaterial;
+use App\Exceptions\UsageLimitReached;
 use App\Models\Chunk;
 use App\Models\Material;
 use App\Models\User;
 use App\Services\Material\PdfTextExtractor;
 use App\Services\Material\TextCleaner;
 use App\Services\Rules\Chunker;
+use App\Services\UsageLimiter;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -22,13 +24,17 @@ class IngestMaterial
         private PdfTextExtractor $extractor,
         private TextCleaner $cleaner,
         private Chunker $chunker,
+        private UsageLimiter $limiter,
     ) {}
 
     /**
      * @throws UnreadableMaterial
+     * @throws UsageLimitReached
      */
     public function fromPdf(User $user, string $title, string $path): Material
     {
+        $this->limiter->upload($user);
+
         $pages = array_map($this->cleaner->clean(...), $this->extractor->extract($path));
         $this->ensureUsableLength(implode('', $pages));
 
@@ -37,9 +43,12 @@ class IngestMaterial
 
     /**
      * @throws UnreadableMaterial
+     * @throws UsageLimitReached
      */
     public function fromText(User $user, string $title, string $text): Material
     {
+        $this->limiter->upload($user);
+
         $text = $this->cleaner->clean($text);
         $this->ensureUsableLength($text);
 
