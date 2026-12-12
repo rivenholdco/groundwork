@@ -34,6 +34,13 @@ class Topic extends Model
 
     private const WEAK_BELOW = 60;
 
+    /** @var array<string, mixed> */
+    protected $attributes = [
+        'difficulty' => 2,
+        'review_step' => 0,
+        'next_review_at' => null,
+    ];
+
     /**
      * @return array<string, string>
      */
@@ -75,6 +82,11 @@ class Topic extends Model
         $mastery = $this->mastery();
 
         return $mastery !== null && $mastery < self::WEAK_BELOW;
+    }
+
+    public function isDueForReview(): bool
+    {
+        return $this->next_review_at !== null && $this->next_review_at->isPast();
     }
 
     /** @return BelongsTo<Material, $this> */

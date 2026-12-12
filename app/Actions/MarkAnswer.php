@@ -16,6 +16,7 @@ use App\Services\Ai\LabelledChunks;
 use App\Services\Ai\PromptLoader;
 use App\Services\Ai\Validators\MarksValidator;
 use App\Services\Rules\ScoreCalculator;
+use Illuminate\Support\Facades\DB;
 
 /**
  * Marks an answer point by point. The AI labels the key points; code turns the labels into a score.
@@ -29,6 +30,7 @@ class MarkAnswer
         private readonly PromptLoader $prompts,
         private readonly MarksValidator $validator,
         private readonly ScoreCalculator $score,
+        private readonly PlanNextPractice $planNextPractice,
     ) {}
 
     /**
@@ -99,14 +101,20 @@ class MarkAnswer
     {
         $statuses = array_map(fn (array $mark): KeyPointStatus => KeyPointStatus::from($mark['status']), $marked['marks']);
 
-        return $question->attempts()->create([
-            ...$marked,
-            'user_id' => $user->id,
-            'answer' => $answer,
-            'input_type' => $inputType,
-            'marked_by' => $markedBy,
-            'score' => $this->score->calculate($statuses, $marked['misconceptions'] !== []),
-        ]);
+        return DB::transaction(function () use ($question, $user, $answer, $inputType, $markedBy, $marked, $statuses): Attempt {
+            $attempt = $question->attempts()->create([
+                ...$marked,
+                'user_id' => $user->id,
+                'answer' => $answer,
+                'input_type' => $inputType,
+                'marked_by' => $markedBy,
+                'score' => $this->score->calculate($statuses, $marked['misconceptions'] !== []),
+            ]);
+
+            $this->planNextPractice->handle($question->topic, $attempt->score, now());
+
+            return $attempt;
+        });
     }
 
     private function describeKeyPoints(Question $question): string
