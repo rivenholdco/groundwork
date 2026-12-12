@@ -7,11 +7,15 @@
         <header class="mx-auto flex max-w-5xl items-center justify-between px-6 py-6">
             <x-app-logo href="{{ route('home') }}" />
 
-            @auth
-                <flux:button :href="route('materials.index')" size="sm">{{ __('My materials') }}</flux:button>
-            @else
-                <flux:button :href="route('login')" size="sm" variant="ghost">{{ __('Log in') }}</flux:button>
-            @endauth
+            <div class="flex items-center gap-3">
+                <x-language-switch />
+
+                @auth
+                    <flux:button :href="route('materials.index')" size="sm">{{ __('My materials') }}</flux:button>
+                @else
+                    <flux:button :href="route('login')" size="sm" variant="ghost">{{ __('Log in') }}</flux:button>
+                @endauth
+            </div>
         </header>
 
         <main class="mx-auto max-w-5xl px-6 pb-20 pt-12 sm:pt-20">

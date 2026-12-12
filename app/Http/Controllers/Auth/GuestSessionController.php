@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Auth;
 
+use App\Enums\Locale;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
@@ -18,6 +19,7 @@ class GuestSessionController extends Controller
         $guest = (new User)->forceFill([
             'name' => 'Guest',
             'is_guest' => true,
+            'locale' => Locale::current(),
             'last_active_at' => now(),
         ]);
         $guest->save();

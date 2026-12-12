@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Auth\DemoSessionController;
 use App\Http\Controllers\Auth\GuestSessionController;
+use App\Http\Controllers\LocaleController;
 use App\Livewire\Materials\Create as CreateMaterial;
 use App\Livewire\Materials\Index as MaterialsIndex;
 use App\Livewire\Materials\Practice as PracticeMaterial;
@@ -9,6 +10,8 @@ use App\Livewire\Materials\Show as ShowMaterial;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'welcome')->name('home');
+
+Route::post('locale', [LocaleController::class, 'update'])->name('locale.update');
 
 Route::middleware(['guest', 'throttle:start-session'])->group(function () {
     Route::post('guest', [GuestSessionController::class, 'store'])->name('guest.store');

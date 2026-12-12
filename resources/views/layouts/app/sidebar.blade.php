@@ -20,6 +20,8 @@
 
             <flux:spacer />
 
+            <x-language-switch class="self-start" />
+
             <x-desktop-user-menu class="hidden lg:block" :name="auth()->user()->name" />
         </flux:sidebar>
 
@@ -28,6 +30,8 @@
             <flux:sidebar.toggle class="lg:hidden" icon="bars-2" inset="left" />
 
             <flux:spacer />
+
+            <x-language-switch class="me-3" />
 
             <flux:dropdown position="top" align="end">
                 <flux:profile
