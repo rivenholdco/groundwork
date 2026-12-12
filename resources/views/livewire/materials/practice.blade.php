@@ -46,15 +46,7 @@
             @elseif ($selfMarking)
                 @include('livewire.materials.practice.self-marking')
             @else
-                <form wire:submit="mark" class="mt-6 space-y-4">
-                    <flux:textarea wire:model="answer" rows="6" maxlength="3000" :label="__('Your answer')"
-                        :placeholder="__('Use your own words. Spelling does not matter.')" />
-
-                    <div class="flex items-center gap-3">
-                        <flux:button type="submit" variant="primary">{{ __('Mark my answer') }}</flux:button>
-                        <flux:text size="sm" wire:loading wire:target="mark" role="status">{{ __('Comparing your answer with your material…') }}</flux:text>
-                    </div>
-                </form>
+                @include('livewire.materials.practice.answer-form')
             @endif
         @endif
     </div>
