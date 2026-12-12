@@ -100,7 +100,7 @@ Nice-to-haves first, then: voice → adaptive difficulty → spaced repetition �
 | Database | PostgreSQL on **Neon** (Singapore). Tests run on SQLite in memory; no Postgres-only features needed |
 | Hosting | **Render** free web service (Docker, `serversideup/php`), Singapore region, deploys on push to GitHub |
 | Keep awake | UptimeRobot ping every 5 minutes |
-| LLM main | **Gemini** `gemini-3.8-flash` (tested 11 Dec), JSON output |
+| LLM main | **Gemini** `gemini-3.5-flash-lite`, JSON schema output. Chosen 12 Dec: the newer Flash models took 25–38 s or returned 503, this one answers in about 2 s |
 | LLM fallback | **Groq** `openai/gpt-oss-120b` (tested 11 Dec), JSON mode |
 | Embeddings | Gemini `gemini-embedding-2`, stored as JSON; cosine similarity in PHP, scoped to one material (max 60 pages, so ~150 chunks) |
 | Speech to text | Groq `whisper-large-v3-turbo` |

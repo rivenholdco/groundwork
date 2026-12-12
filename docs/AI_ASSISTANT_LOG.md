@@ -24,3 +24,8 @@ I built Groundwork solo, with Claude Code (Anthropic) as a coding assistant in V
 - Wrote the add, list, view and delete pages for materials.
 - Its test for "the uploaded file is deleted" caught that Livewire also leaves the original file name on disk; that is now deleted too.
 - Checked extraction against a real 15-page paper.
+
+## Phase 4: AI client and topics
+- Timed the free Gemini models on a small request. The newest Flash models took 25–38 seconds or were overloaded, so we use `gemini-3.5-flash-lite` with Groq as the fallback.
+- Wrote `AiClient` (provider fallback, one retry with the validator's errors, reuse of valid answers, `ai_runs` log), `PromptLoader`, the `find_topics` prompt, its validator and the page-based fallback, with tests.
+- Ran it on a real 15-page paper with both providers. The first prompt version missed the last sections, so we changed it to ask for full coverage.
