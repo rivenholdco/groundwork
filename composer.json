@@ -1,12 +1,9 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/livewire-starter-kit",
+    "name": "rivenholdco/groundwork",
     "type": "project",
-    "description": "The official Laravel starter kit for Livewire.",
-    "keywords": [
-        "laravel",
-        "framework"
-    ],
+    "description": "A tutor that only knows what you are studying.",
+    "keywords": ["study", "tutor", "laravel"],
     "license": "MIT",
     "require": {
         "php": "^8.3",
