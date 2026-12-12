@@ -12,6 +12,11 @@ return [
     'max_characters' => 200_000,
 
     /*
+    | A spoken answer lasts up to 90 seconds, which is far below this size.
+    */
+    'max_recording_kb' => 2048,
+
+    /*
     | Limits per learner, so that nobody uses up the free AI quota everyone shares.
     */
     'ai_actions_per_minute' => 15,

@@ -7,6 +7,7 @@ use App\Services\Ai\AiClient;
 use App\Services\Ai\Providers\GeminiEmbedder;
 use App\Services\Ai\Providers\GeminiProvider;
 use App\Services\Ai\Providers\GroqProvider;
+use App\Services\Ai\Providers\GroqTranscriber;
 use App\Services\Ai\Providers\LlmProvider;
 use Carbon\CarbonImmutable;
 use Illuminate\Cache\RateLimiting\Limit;
@@ -28,6 +29,11 @@ class AppServiceProvider extends ServiceProvider
         $this->app->singleton(GeminiEmbedder::class, fn (): GeminiEmbedder => new GeminiEmbedder(
             (string) config('services.gemini.key'),
             config()->string('services.gemini.embedding_model'),
+        ));
+
+        $this->app->singleton(GroqTranscriber::class, fn (): GroqTranscriber => new GroqTranscriber(
+            (string) config('services.groq.key'),
+            config()->string('services.groq.whisper_model'),
         ));
     }
 
