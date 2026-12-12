@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\TopicSource;
+use App\Services\Rules\MasteryCalculator;
 use Database\Factories\TopicFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
@@ -31,6 +32,8 @@ class Topic extends Model
     /** @use HasFactory<TopicFactory> */
     use HasFactory, HasUuids;
 
+    private const WEAK_BELOW = 60;
+
     /**
      * @return array<string, string>
      */
@@ -54,6 +57,24 @@ class Topic extends Model
             1 => __('Page :number', ['number' => $pages->first()]),
             default => __('Pages :list', ['list' => $pages->implode(', ')]),
         };
+    }
+
+    /**
+     * Calculated from the latest answers every time, so it can never be out of date.
+     */
+    public function mastery(): ?int
+    {
+        // Ids are time-ordered UUIDs, so they also order answers given within the same second.
+        $newestFirst = $this->attempts->sortByDesc('id')->map(fn (Attempt $attempt): int => $attempt->score);
+
+        return (new MasteryCalculator)->calculate(array_values($newestFirst->all()));
+    }
+
+    public function isWeak(): bool
+    {
+        $mastery = $this->mastery();
+
+        return $mastery !== null && $mastery < self::WEAK_BELOW;
     }
 
     /** @return BelongsTo<Material, $this> */
