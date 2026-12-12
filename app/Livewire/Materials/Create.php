@@ -6,10 +6,10 @@ use App\Actions\IngestMaterial;
 use App\Enums\SourceType;
 use App\Exceptions\UnreadableMaterial;
 use App\Exceptions\UsageLimitReached;
+use App\Livewire\Concerns\DiscardsUploads;
 use App\Models\Material;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Livewire\Component;
@@ -18,7 +18,7 @@ use Livewire\WithFileUploads;
 
 class Create extends Component
 {
-    use WithFileUploads;
+    use DiscardsUploads, WithFileUploads;
 
     public SourceType $source = SourceType::Pdf;
 
@@ -60,8 +60,7 @@ class Create extends Component
         try {
             return $ingest->fromPdf(Auth::user(), Str::limit($title, 120), $pdf->getRealPath());
         } finally {
-            // Livewire keeps the original file name in a .json file next to the upload.
-            File::delete([$pdf->getRealPath(), $pdf->getRealPath().'.json']);
+            $this->discard($pdf);
             $this->reset('pdf');
         }
     }
