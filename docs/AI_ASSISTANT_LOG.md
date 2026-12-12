@@ -44,3 +44,10 @@ I built Groundwork solo, with Claude Code (Anthropic) as a coding assistant in V
 - Wrote the retrieval, the keyword fallback, the `ask_material` prompt, its validator, the ask box and their tests.
 - Asked 14 real questions in English and Indonesian, including near misses ("Who founded OpenAI?") and one telling the tutor to ignore the material. All 14 were decided correctly.
 - Wrote the language switch and the Indonesian translation, plus a test that fails when a text has no translation.
+
+## Phase 8: sample document, demo, limits and cleanup
+- Checked the licence of the planned OpenStax chapter and found a notice against use in generative AI. Suggested a public domain text from the U.S. Geological Survey instead, and typeset the sample PDF from it.
+- Suggested a private demo copy per visitor instead of one shared account.
+- Generated the demo content with the app itself and the real AI. The student answers in it, right and wrong, were written by Claude Code for the demo.
+- Wrote the usage limits, the deletion of inactive guests and their tests.
+- Wrote one test that takes a new guest through all five judge tests with the real sample PDF.
