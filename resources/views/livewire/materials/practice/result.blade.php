@@ -39,6 +39,10 @@
                     <flux:text class="mt-1">{{ $marks[$point['id']]['comment'] }}</flux:text>
                 @endif
                 <x-material-quote class="mt-3" :quote="$point['quote']" :passage="$passages[$point['chunk_id']]" />
+
+                @if ($status !== \App\Enums\KeyPointStatus::Covered)
+                    <livewire:materials.explain-point :$attempt :key-point-id="$point['id']" :key="$attempt->id.$point['id']" />
+                @endif
             </li>
         @endforeach
     </ul>
