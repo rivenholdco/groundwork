@@ -33,7 +33,7 @@
         @foreach ($question->key_points as $point)
             @php($status = \App\Enums\KeyPointStatus::from($marks[$point['id']]['status']))
             <li class="rounded-xl border border-zinc-200 p-4 dark:border-zinc-700" wire:key="point-{{ $point['id'] }}">
-                <flux:badge size="sm" :color="$status->color()" :icon="$status->icon()">{{ $status->label() }}</flux:badge>
+                <x-key-point-status :$status />
                 <p class="mt-2 font-medium">{{ $point['text'] }}</p>
                 @if ($marks[$point['id']]['comment'])
                     <flux:text class="mt-1">{{ $marks[$point['id']]['comment'] }}</flux:text>
