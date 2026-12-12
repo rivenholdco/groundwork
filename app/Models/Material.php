@@ -23,10 +23,9 @@ use Illuminate\Support\Carbon;
  * @property int|null $page_count
  * @property int $char_count
  * @property MaterialStatus $status
- * @property string|null $failure_reason
  * @property Carbon|null $created_at
  */
-#[Fillable(['title', 'source_type', 'page_count', 'char_count', 'status', 'failure_reason'])]
+#[Fillable(['title', 'source_type', 'page_count', 'char_count', 'status'])]
 class Material extends Model
 {
     /** @use HasFactory<MaterialFactory> */

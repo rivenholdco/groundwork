@@ -35,6 +35,16 @@ class Chunk extends Model
         return ['embedding' => 'array'];
     }
 
+    /**
+     * Where the learner can find this passage.
+     */
+    public function reference(): string
+    {
+        return $this->page === null
+            ? __('Passage :number', ['number' => $this->position])
+            : __('Page :number', ['number' => $this->page]);
+    }
+
     /** @return BelongsTo<Material, $this> */
     public function material(): BelongsTo
     {

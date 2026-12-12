@@ -18,7 +18,6 @@ return new class extends Migration
             $table->unsignedSmallInteger('page_count')->nullable();
             $table->unsignedInteger('char_count')->default(0);
             $table->enum('status', array_column(MaterialStatus::cases(), 'value'));
-            $table->string('failure_reason')->nullable();
             $table->timestamps();
 
             $table->index(['user_id', 'created_at']);

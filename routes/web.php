@@ -2,7 +2,9 @@
 
 use App\Http\Controllers\Auth\DemoSessionController;
 use App\Http\Controllers\Auth\GuestSessionController;
+use App\Livewire\Materials\Create as CreateMaterial;
 use App\Livewire\Materials\Index as MaterialsIndex;
+use App\Livewire\Materials\Show as ShowMaterial;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'welcome')->name('home');
@@ -14,6 +16,8 @@ Route::middleware(['guest', 'throttle:start-session'])->group(function () {
 
 Route::middleware('auth')->group(function () {
     Route::livewire('materials', MaterialsIndex::class)->name('materials.index');
+    Route::livewire('materials/new', CreateMaterial::class)->name('materials.create');
+    Route::livewire('materials/{material}', ShowMaterial::class)->name('materials.show')->whereUuid('material');
 });
 
 require __DIR__.'/settings.php';
