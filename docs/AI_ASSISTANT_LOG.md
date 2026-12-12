@@ -11,3 +11,10 @@ I built Groundwork solo, with Claude Code (Anthropic) as a coding assistant in V
 - Ran `laravel new` with the Livewire starter kit, Pest and PostgreSQL.
 - Wrote the multi-stage Dockerfile for Render and the proxy setting for HTTPS.
 - Suggested storing embeddings as JSON and computing cosine similarity in PHP (one material is at most ~150 chunks), instead of pgvector, so retrieval works on any database and in tests.
+- Diagnosed the first failed deploy: Laravel's logs were invisible under PHP-FPM, then showed a missing `APP_KEY` on Render.
+
+## Phase 2: data model and access
+- Wrote the migrations, models, enums and factories from the plan's data model, with UUID keys and cascading deletes.
+- Wrote the one-click guest and demo sessions, `MaterialPolicy`, and their tests.
+- Removed starter kit features that need a mail server (email verification, password reset).
+- Pointed out that the AI log stores quotes from the material, so it now gets deleted together with the material.

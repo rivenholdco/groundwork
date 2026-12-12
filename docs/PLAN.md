@@ -154,7 +154,8 @@ tutor_questions                              -- "ask your material"
   quotes (json: [{ quote, chunk_id, page }]), decided_by [retrieval|ai], ai_run_id
 
 ai_runs
-  id, prompt_name, prompt_version, provider, model, input_hash,
+  id, material_id (cascade: outputs quote the material, so they are deleted with it),
+  prompt_name, prompt_version, provider, model, input_hash,
   output (json), valid (bool), errors (json), latency_ms, created_at
 ```
 
