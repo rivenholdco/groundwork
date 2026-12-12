@@ -25,6 +25,8 @@ class CreateDemoMaterial
 {
     private const DATA = 'demo/plate-tectonics.json';
 
+    public function __construct(private readonly PlanNextPractice $planNextPractice) {}
+
     public function handle(User $user): Material
     {
         $demo = File::json(resource_path(self::DATA));
@@ -78,6 +80,9 @@ class CreateDemoMaterial
                     'input_type' => InputType::Text,
                     'marked_by' => MarkedBy::Ai,
                 ]);
+
+                // As if answered yesterday, so the visitor returns on the day some topics are due.
+                $this->planNextPractice->handle($topic, $data['attempt']['score'], now()->subHours(25));
             }
         }
     }

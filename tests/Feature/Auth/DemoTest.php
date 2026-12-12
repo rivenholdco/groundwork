@@ -17,7 +17,7 @@ beforeEach(function () {
 test('the demo opens with topics, answers and weak topics', function () {
     $this->get(route('materials.show', $this->material))
         ->assertOk()
-        ->assertSeeInOrder(['Plate tectonics (sample)', 'Your weak topics', 'Convergent boundaries and subduction zones', '0%', 'Mastery: 100%']);
+        ->assertSeeInOrder(['Plate tectonics (sample)', 'Your weak topics', 'Convergent boundaries and subduction zones', '0%', 'Due today', 'Seafloor spreading', 'Mastery: 100%', 'Next review: in 2 days']);
 });
 
 test('every visitor gets a private copy', function () {
