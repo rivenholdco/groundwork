@@ -48,6 +48,14 @@ class JsonSchema
     }
 
     /**
+     * @return array<string, mixed>
+     */
+    public static function boolean(): array
+    {
+        return ['type' => 'boolean'];
+    }
+
+    /**
      * @param  list<string>  $values
      * @return array<string, mixed>
      */
