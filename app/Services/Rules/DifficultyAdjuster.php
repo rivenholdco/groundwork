@@ -7,9 +7,9 @@ namespace App\Services\Rules;
  */
 class DifficultyAdjuster
 {
-    public const MIN = 1;
+    private const MIN = 1;
 
-    public const MAX = 3;
+    private const MAX = 3;
 
     private const HARDER_FROM = 80;
 

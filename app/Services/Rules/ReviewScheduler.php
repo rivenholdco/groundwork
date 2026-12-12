@@ -9,7 +9,7 @@ use Carbon\CarbonInterface;
  */
 class ReviewScheduler
 {
-    /** Days until the next review, for each step. */
+    /** Days until the next review, for each step. A finished topic has no next review. */
     private const DAYS = [1 => 1, 2 => 3, 3 => 7];
 
     private const FIRST_STEP_AFTER_PASSING = 2;
@@ -52,9 +52,8 @@ class ReviewScheduler
      */
     private function plan(int $step, CarbonInterface $answeredAt): array
     {
-        return [
-            'review_step' => $step,
-            'next_review_at' => $step === self::DONE ? null : $answeredAt->copy()->addDays(self::DAYS[$step]),
-        ];
+        $days = self::DAYS[$step] ?? null;
+
+        return ['review_step' => $step, 'next_review_at' => $days === null ? null : $answeredAt->copy()->addDays($days)];
     }
 }
