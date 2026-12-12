@@ -38,4 +38,21 @@ class JsonSchema
     {
         return ['type' => 'string'];
     }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public static function nullableString(): array
+    {
+        return ['type' => ['string', 'null']];
+    }
+
+    /**
+     * @param  list<string>  $values
+     * @return array<string, mixed>
+     */
+    public static function oneOf(array $values): array
+    {
+        return ['type' => 'string', 'enum' => $values];
+    }
 }
