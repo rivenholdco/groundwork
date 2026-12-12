@@ -78,7 +78,7 @@ class IngestMaterial
                 'source_type' => $source,
                 'page_count' => $pageCount,
                 'char_count' => array_sum(array_map(fn (array $chunk): int => mb_strlen($chunk['content']), $chunks)),
-                'status' => MaterialStatus::Ready,
+                'status' => MaterialStatus::FindingTopics,
             ]);
 
             Chunk::query()->fillAndInsert(array_map(

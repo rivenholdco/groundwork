@@ -2,8 +2,12 @@
 
 namespace App\Livewire\Materials;
 
+use App\Actions\FindTopics;
+use App\Enums\MaterialStatus;
+use App\Enums\TopicSource;
 use App\Models\Material;
 use Illuminate\Contracts\View\View;
+use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Locked;
 use Livewire\Component;
 
@@ -17,6 +21,16 @@ class Show extends Component
         $this->authorize('view', $material);
     }
 
+    /**
+     * Runs right after the page opens, so the learner watches the progress instead of a blank page.
+     */
+    public function findTopics(FindTopics $findTopics): void
+    {
+        $this->authorize('view', $this->material);
+
+        $findTopics->handle($this->material, Auth::user()->locale);
+    }
+
     public function delete(): void
     {
         $this->authorize('delete', $this->material);
@@ -28,7 +42,12 @@ class Show extends Component
 
     public function render(): View
     {
+        $topics = $this->material->topics()->with('chunks:id,position,page')->get();
+
         return view('livewire.materials.show', [
+            'isReady' => $this->material->status === MaterialStatus::Ready,
+            'topics' => $topics,
+            'groupedByPage' => $topics->contains('source', TopicSource::PagesFallback),
             'chunks' => $this->material->chunks()->get(['id', 'material_id', 'position', 'page', 'content']),
         ])->title($this->material->title);
     }

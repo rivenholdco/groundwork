@@ -36,7 +36,7 @@ test('an uploaded PDF becomes passages with the right page numbers', function ()
     expect($material->title)->toBe('biology-chapter-5')
         ->and($material->user_id)->toBe($this->user->id)
         ->and($material->page_count)->toBe(2)
-        ->and($material->status)->toBe(MaterialStatus::Ready)
+        ->and($material->status)->toBe(MaterialStatus::FindingTopics)
         ->and($material->chunks->pluck('page')->all())->toBe([1, 2])
         ->and($material->chunks[1]->content)->toContain('Calvin cycle')
         ->and($material->chunks[1]->reference())->toBe('Page 2');

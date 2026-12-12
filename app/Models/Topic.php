@@ -42,6 +42,20 @@ class Topic extends Model
         ];
     }
 
+    /**
+     * The pages this topic comes from, or the number of passages for pasted text.
+     */
+    public function reference(): string
+    {
+        $pages = $this->chunks->pluck('page')->filter()->unique()->sort();
+
+        return match ($pages->count()) {
+            0 => trans_choice(':count passage|:count passages', $this->chunks->count()),
+            1 => __('Page :number', ['number' => $pages->first()]),
+            default => __('Pages :list', ['list' => $pages->implode(', ')]),
+        };
+    }
+
     /** @return BelongsTo<Material, $this> */
     public function material(): BelongsTo
     {

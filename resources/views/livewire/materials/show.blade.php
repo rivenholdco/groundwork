@@ -14,7 +14,27 @@
         @endcan
     </div>
 
-    <details class="mt-8 rounded-xl border border-zinc-200 dark:border-zinc-700" open>
+    @unless ($isReady)
+        <x-processing-steps class="mt-8" wire:init="findTopics" :passages="$chunks->count()" />
+    @else
+        <flux:heading size="lg" level="2" class="mt-10">{{ __('Topics') }}</flux:heading>
+
+        @if ($groupedByPage)
+            <flux:text class="mt-1">{{ __('The AI could not name the topics this time, so they are grouped by page. Practising works the same.') }}</flux:text>
+        @endif
+
+        <ol class="mt-4 grid gap-3 sm:grid-cols-2">
+            @foreach ($topics as $topic)
+                <li wire:key="{{ $topic->id }}" class="rounded-xl border border-zinc-200 p-4 dark:border-zinc-700">
+                    <h3 class="font-medium">{{ $topic->title }}</h3>
+                    <flux:text class="mt-1">{{ $topic->summary }}</flux:text>
+                    <flux:text size="sm" class="mt-3 font-medium">{{ $topic->reference() }}</flux:text>
+                </li>
+            @endforeach
+        </ol>
+    @endunless
+
+    <details class="mt-10 rounded-xl border border-zinc-200 dark:border-zinc-700">
         <summary class="cursor-pointer p-4 font-medium">
             {{ trans_choice('What your tutor can read: :count passage|What your tutor can read: :count passages', $chunks->count()) }}
         </summary>
