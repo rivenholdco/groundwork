@@ -122,7 +122,7 @@ users
 
 materials
   id, user_id, title, source_type [pdf|text|image], page_count, char_count,
-  status [topics|embedding|ready], created_at
+  status [topics|ready], created_at
   (an unreadable file shows its error on the upload form and is never saved)
 
 chunks
@@ -219,15 +219,16 @@ ai_runs
 
 ### 5.4 `ask_material` (M5)
 1. Embed the question → cosine similarity against the material's chunks → top 6.
-2. **If the best similarity is below the threshold (tuned on the sample document, around 0.55): "This isn't covered in your material" without calling the LLM** (`decided_by = retrieval`).
+2. **If the best similarity is below the threshold (0.60: measured on a real paper, unrelated questions reached 0.58 at most and covered ones at least 0.69, in both languages): "This isn't covered in your material" without calling the LLM** (`decided_by = retrieval`).
 3. Otherwise the AI answers from those chunks only: `{ covered: bool, answer, quotes: [{ quote, chunk_ref }] }`.
-4. **Checks:** QuoteValidator. If `covered` is true but no quote survives → show "not covered" instead (the AI's answer had no grounding).
+4. **Checks:** QuoteValidator. If `covered` is true but no quote survives → one retry, then show the closest passages instead of the answer (it had no grounding).
 - Fallback (AI down): show the top 3 retrieved passages with pages: "Here's what your material says about this."
-- Fallback (embeddings down): keyword-overlap search in PHP (`KeywordRetriever`).
+- Fallback (embeddings down): keyword-overlap search in PHP (`KeywordSearch`). If no word matches either, the app asks to try again in a minute. It does not claim "not covered".
 
 ### 5.5 Embeddings (part of M5)
-- After the topics step, embed all chunks in one batch call and store each vector as JSON on the chunk. Search = cosine similarity in PHP over that one material's chunks (fast for ≤150 chunks, works on any database and in tests).
-- On failure, the material is still `ready`, and ask-anything uses keyword search.
+- With the **first question** (not at upload), embed all chunks in one batch call and store each vector as JSON on the chunk. Search = cosine similarity in PHP over that one material's chunks (fast for ≤150 chunks, works on any database and in tests).
+- Why then: the free tier allows 100 texts a minute and counts every chunk, so learners who never ask cost nothing, and a failed try repeats with the next question. Materials over 99 chunks are embedded in rounds.
+- On failure, ask-anything uses keyword search.
 
 ### 5.6 Voice answers (bonus)
 - Alpine + `MediaRecorder`, max 90 seconds → Livewire upload → Groq Whisper → transcript in the answer box (editable) → marking.
@@ -269,13 +270,13 @@ ai_runs
 ## 7. Screens
 
 - **Landing** (`/`): headline, tagline, a 3-step "Upload → Answer → Know what to revise", **"Try it now"** (guest) and **"Open the demo"** (demo account), the GitHub link, a privacy line ("We never store your file. Delete anything any time.").
+- **Every page:** language switch (EN/ID). It starts in the browser's language. On the shared demo account, the choice only counts for that visitor.
 - **My materials:** list with status, **Upload PDF** / **Paste text**, delete.
 - **Material page:**
-  - The processing stepper (Reading pages → Finding topics → Indexing → Ready). Each step is its own request, so there are no timeouts.
+  - The processing stepper (Reading pages → Finding topics → Ready). Each step is its own request, so there are no timeouts.
   - The **topic list** with mastery bars (weak ones highlighted).
   - **"Practise my weak topics"**, **"Due today"**.
   - **Ask your material** box.
-  - Language switch (EN/ID).
   - **Delete**.
 - **Practice:** question card (type badge, difficulty), answer box + mic → **Mark my answer** → result card: score, ✓ right, ✗ missing with quote and page, misconceptions box, feedback, **Next question**.
 - **Source viewer:** clicking a quote opens the chunk with the quote highlighted and its page number.
@@ -307,7 +308,8 @@ Rules in code: score, mastery, weak topics, review schedule, difficulty, "not co
 - `app/Services/Ai/`: `AiClient`, `PromptLoader`, `Embedder`, `SpeechToText`
 - `app/Services/Ai/Validators/`: `QuoteValidator`, `ChunkRefValidator`, `KeyPointMarksValidator`, `SchemaValidator`
 - `app/Services/Rules/`: listed in section 6
-- `app/Services/Material/`: `PdfTextExtractor`, `Retriever` (cosine), `KeywordRetriever` (fallback)
+- `app/Services/Material/`: `PdfTextExtractor`, `TextCleaner`
+- `app/Services/Retrieval/`: `PassageFinder` (embeddings), `KeywordSearch` (fallback)
 - `app/Actions/`: `IngestMaterial`, `FindTopics`, `EmbedChunks`, `GenerateQuestion`, `MarkAnswer`, `AskMaterial`, `DeleteMaterial`
 - `resources/prompts/*.v1.md`: versioned prompts
 - `tests/`: every validator and rule (unit), policies, guest isolation, delete, the judge tests as feature tests with a fake AI

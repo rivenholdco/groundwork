@@ -37,3 +37,10 @@ I built Groundwork solo, with Claude Code (Anthropic) as a coding assistant in V
 - That run showed three problems, now fixed: an unrelated key point added as padding, key point labels returned in the wrong form, and quotes losing a minus or percent sign.
 - Walked through the whole flow in headless Chrome, on desktop and phone sizes.
 - Known limit it pointed out: code proves that a quote is in the material, not that it supports the key point. Learners can open each quote in context to judge for themselves.
+
+## Phase 7: ask your material and languages
+- Measured similarity scores on a real paper before choosing the "not covered" threshold. My plan's 0.55 would have let "What is the capital of France?" through, so it is 0.60 now.
+- Found that the free embedding quota counts every passage, and suggested indexing with the first question instead of at upload.
+- Wrote the retrieval, the keyword fallback, the `ask_material` prompt, its validator, the ask box and their tests.
+- Asked 14 real questions in English and Indonesian, including near misses ("Who founded OpenAI?") and one telling the tutor to ignore the material. All 14 were decided correctly.
+- Wrote the language switch and the Indonesian translation, plus a test that fails when a text has no translation.
