@@ -4,7 +4,7 @@
 
 **Live app: https://groundwork-osjt.onrender.com** (no sign-up)
 
-<!-- VIDEO: add the demo video link here -->
+**Demo video: https://www.youtube.com/watch?v=xu3IcXJ77RU** (2 minutes 17 seconds)
 
 ![The landing page, with a marked answer next to the headline](docs/images/landing.png)
 

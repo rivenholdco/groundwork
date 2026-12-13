@@ -76,3 +76,7 @@ I built Groundwork solo, with Claude Code (Anthropic) as a coding assistant in V
 - I tried an Indonesian PDF made from slides and the words were glued together. Claude Code found that the file has no space characters: each word is placed on its own.
 - Wrote `PdfWordGaps`, which measures the gaps between the words. It keeps the first reading if a letter changes or the PDF does not list its letter widths.
 - Compared both readings on all 57 pages: every letter stayed the same, and the sample PDF reads exactly as before.
+
+## Demo video
+- I chose the voice and the opening. Claude Code wrote the script and built the video in code with [Remotion](https://remotion.dev), with motion ideas from video-shotcraft (Apache-2.0).
+- The app screens are recordings of the live app, with some waiting time cut out. The voice is an AI voice from ElevenLabs.
