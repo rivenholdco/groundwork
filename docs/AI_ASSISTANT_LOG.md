@@ -71,3 +71,8 @@ I built Groundwork solo, with Claude Code (Anthropic) as a coding assistant in V
 ## README
 - Wrote the README from the code and the plan, and checked its links and licences.
 - Followed its setup steps in a fresh clone, with and without AI keys. That showed `.env.example` needed a database server, so it now uses SQLite.
+
+## Slides without spaces
+- I tried an Indonesian PDF made from slides and the words were glued together. Claude Code found that the file has no space characters: each word is placed on its own.
+- Wrote `PdfWordGaps`, which measures the gaps between the words. It keeps the first reading if a letter changes or the PDF does not list its letter widths.
+- Compared both readings on all 57 pages: every letter stayed the same, and the sample PDF reads exactly as before.

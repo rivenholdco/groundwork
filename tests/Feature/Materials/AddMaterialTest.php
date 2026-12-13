@@ -42,6 +42,24 @@ test('an uploaded PDF becomes passages with the right page numbers', function ()
         ->and($material->chunks[1]->reference())->toBe('Page 2');
 });
 
+test('a PDF without space characters gets its spaces back', function () {
+    Livewire::test(Create::class)
+        ->set('pdf', pdfUpload(PdfFactory::makeSlide(PARAGRAPH.' '.PARAGRAPH)))
+        ->call('save')
+        ->assertHasNoErrors();
+
+    expect(str_replace("\n", ' ', Material::sole()->chunks->sole()->content))->toBe(PARAGRAPH.' '.PARAGRAPH);
+});
+
+test('the spaces are not guessed when a PDF does not say how wide its letters are', function () {
+    Livewire::test(Create::class)
+        ->set('pdf', pdfUpload(PdfFactory::makeSlide(PARAGRAPH.' '.PARAGRAPH, withWidths: false)))
+        ->call('save')
+        ->assertHasNoErrors();
+
+    expect(Material::sole()->chunks->sole()->content)->toContain('Photosynthesisstoreslightenergy');
+});
+
 test('the uploaded file is deleted once its text is read', function () {
     Livewire::test(Create::class)->set('pdf', pdfUpload(PdfFactory::make([PARAGRAPH, PARAGRAPH])))->call('save');
 

@@ -9,6 +9,8 @@ use Throwable;
 
 class PdfTextExtractor
 {
+    public function __construct(private PdfWordGaps $wordGaps) {}
+
     /**
      * @return array<int, string> the raw text of each page, keyed by page number (from 1)
      *
@@ -18,6 +20,7 @@ class PdfTextExtractor
     {
         $config = new Config;
         $config->setRetainImageContent(false);
+        $config->setDataTmFontInfoHasToBeIncluded(true); // PdfWordGaps needs the fonts
 
         try {
             $pages = (new Parser([], $config))->parseFile($path)->getPages();
@@ -37,7 +40,7 @@ class PdfTextExtractor
 
         foreach (array_values($pages) as $index => $page) {
             try {
-                $texts[$index + 1] = $page->getText();
+                $texts[$index + 1] = $this->wordGaps->repair($page, $page->getText());
             } catch (Throwable $e) {
                 // One broken page should not cost the learner the rest of the document.
                 report($e);
